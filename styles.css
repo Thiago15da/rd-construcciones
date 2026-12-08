@@ -105,3 +105,40 @@ a:hover .line-arrow{transform:translate(2px,-2px)}
 .additional-gallery .gallery-item figcaption{padding-left:11px}
 @media(max-width:800px){.additional-heading{margin-top:58px}.additional-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.additional-gallery .featured-item .gallery-trigger{height:clamp(210px,37vw,335px)}}
 @media(max-width:540px){.additional-heading{display:block;margin-top:48px}.additional-heading p{margin-top:13px}.additional-gallery{gap:9px}.additional-gallery .featured-item .gallery-trigger{height:clamp(190px,57vw,265px)}.additional-gallery .gallery-item figcaption{font-size:10px}.additional-heading h3{font-size:2.2rem}}
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.gallery-filters[hidden], .gallery-status[hidden], .gallery-wall[hidden],
+.additional-heading[hidden], .additional-gallery[hidden], .gallery-item[hidden] {
+  display: none;
+}
+.gallery-filters button, .service-quote {
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid #657078;
+  border-radius: .35rem;
+  background: #fff;
+  color: #25313a;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gallery-filters button[aria-pressed='true'], .gallery-filters button:hover, .service-quote:hover {
+  color: #fff;
+  background: #263641;
+}
+.gallery-status { margin: .7rem 0 1rem; color: #48575f; font-size: .85rem; }
+.gallery-filters button:focus-visible, .gallery-trigger:focus-visible, .service-quote:focus-visible {
+  outline: 3px solid #235578;
+  outline-offset: 3px;
+}
+.gallery-trigger:focus-visible { outline-offset: -4px; }
+.service:has(.service-quote) { grid-template-columns: minmax(2.4rem, 6vw) minmax(0, 1fr) auto; }
+.service .service-quote { grid-column: 3; display: inline-flex; gap: .5rem; align-items: center; justify-self: end; }
+.service h3 { min-width: 0; }
+@media (max-width: 520px) {
+  .service:has(.service-quote) { grid-template-columns: 2.4rem minmax(0, 1fr); }
+  .service .service-quote { grid-column: 2; justify-self: start; }
+}
